@@ -1,2 +1,4 @@
-# amirhamza371-website
-Amir Hamza | IT &amp; AI Qatar personal website
+# Amir Hamza | IT & AI Qatar
+
+Personal website: https://amirhamza371.netlify.app/
+Social: @amir_hamza371
