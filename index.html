@@ -42,6 +42,7 @@ h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.015em}
 a{color:inherit}
 .skip{position:absolute;left:16px;top:-60px;z-index:60;background:var(--gold);color:var(--navy);font-weight:800;padding:10px 18px;border-radius:10px;text-decoration:none}
 .skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -60,7 +61,7 @@ a{color:inherit}
 .icon-btn{width:42px;height:42px;flex:none;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:1.05rem}
 .icon-btn:hover{background:rgba(255,255,255,.10)}
 .menu-btn{display:none}
-@media(max-width:900px){
+@media(max-width:1020px){
   .menu-btn{display:grid}
   .nav-links{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;
     background:var(--navy);padding:12px 16px 18px;display:none;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -181,6 +182,76 @@ h2{font-size:clamp(1.75rem,4vw,2.45rem);font-weight:800}
 .topic p{color:var(--muted);margin:0;font-size:.96rem;flex:1}
 .byline{color:var(--muted);font-weight:700;font-size:.92rem}
 
+/* Reader feedback */
+.feedback-panel{background:radial-gradient(700px 380px at 100% 0%,#0f4066 0%,transparent 55%),linear-gradient(160deg,var(--navy) 55%,var(--navy2));
+  color:#fff;border-radius:28px;padding:44px;box-shadow:var(--shadow)}
+.feedback-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:42px;align-items:start}
+.feedback-panel .eyebrow{color:var(--gold)}
+.feedback-panel h2{color:#fff}
+.feedback-panel .sub{color:#d2e1ec}
+.feedback-note{margin:22px 0 0;padding:16px 18px;border:1px solid rgba(255,194,51,.45);border-radius:16px;
+  background:rgba(255,194,51,.08);color:#ffe9b0;font-weight:700;font-size:.97rem}
+.helpful{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0;list-style:none}
+.helpful li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:20px}
+.helpful .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--teal);color:#04231f;font-weight:800;font-size:.85rem;margin-bottom:12px}
+.helpful h3{font-size:1.04rem;margin-bottom:6px}
+.helpful p{color:#c8d9e6;margin:0;font-size:.95rem}
+.feedback-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.feedback-links a{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:800;font-size:.94rem}
+.feedback-links a:hover{border-color:var(--gold);color:var(--gold)}
+.feedback-ask{margin:26px 0 0;color:#d2e1ec;font-size:.98rem}
+.feedback-ask b{color:#fff}
+@media(max-width:900px){.feedback-grid{grid-template-columns:1fr;gap:30px}.feedback-panel{padding:32px 24px}}
+@media(max-width:560px){.helpful{grid-template-columns:1fr}.feedback-links a{flex:1 1 44%;justify-content:center}}
+
+/* Review form */
+.review-form{margin-top:38px;padding-top:34px;border-top:1px solid rgba(255,255,255,.16)}
+.review-form h3{font-size:1.35rem;margin-bottom:8px}
+.review-form>.form-intro{color:#d2e1ec;margin:0 0 24px;max-width:44rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.field legend{display:block;font-weight:800;font-size:.95rem;margin-bottom:8px;color:#fff}
+.field .optional{color:#9fc6c0;font-weight:600}
+.field input[type="text"],.field select,.field textarea{width:100%;font:inherit;color:var(--navy);
+  background:#fff;border:2px solid transparent;border-radius:14px;padding:13px 15px;min-height:50px}
+.field textarea{min-height:128px;resize:vertical;line-height:1.55}
+.field input::placeholder,.field textarea::placeholder{color:#6b7f8f}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--gold);outline-offset:2px}
+fieldset.field{border:0;margin:0;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pills label{margin:0;cursor:pointer}
+.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:10px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:.94rem;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.pills label:hover span{border-color:var(--gold)}
+.pills input:checked+span{background:var(--teal);border-color:var(--teal);color:#04231f}
+.pills input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+.pills .stars{color:var(--gold);letter-spacing:.06em}
+.pills input:checked+span .stars{color:#04231f}
+.form-error{display:none;margin:18px 0 0;padding:13px 16px;border-radius:14px;font-weight:700;
+  background:rgba(255,194,51,.12);border:1px solid rgba(255,194,51,.55);color:#ffe9b0}
+.form-error.show{display:block}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.form-actions .hint{color:#b9cfdd;font-size:.93rem;margin:0;flex:1;min-width:220px}
+.prepared{display:none;margin-top:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;padding:22px}
+.prepared.show{display:block}
+.prepared h4{margin:0 0 6px;font-size:1.1rem}
+.prepared p{color:#d2e1ec;margin:0 0 16px;font-size:.97rem}
+.prepared textarea{width:100%;font:inherit;color:var(--navy);background:#fff;border:2px solid transparent;
+  border-radius:14px;padding:14px 15px;min-height:190px;resize:vertical;line-height:1.55}
+.prepared textarea:focus{outline:3px solid var(--gold);outline-offset:2px}
+.send-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.send-row a{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-weight:800;font-size:.94rem}
+.send-row a:hover{border-color:var(--gold);color:var(--gold)}
+.send-status{color:#bfe9e4;font-weight:700;font-size:.94rem}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.prepared{padding:18px}
+  .send-row a,.send-row .btn{flex:1 1 44%;justify-content:center}}
+
 /* Videos */
 .vid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
 @media(max-width:700px){.vid-grid{grid-template-columns:1fr}}
@@ -248,6 +319,7 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
       <a href="#about">About</a>
       <a href="#expertise">Expertise</a>
       <a href="#blog">Blog</a>
+      <a href="#feedback">Feedback</a>
       <a href="#videos">Videos</a>
       <a href="#faq">FAQ</a>
       <a class="nav-cta" href="#follow">Follow me</a>
@@ -457,6 +529,118 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
     </div>
   </section>
 
+  <!-- Reader feedback -->
+  <section id="feedback" aria-labelledby="feedback-title">
+    <div class="wrap">
+      <div class="feedback-panel">
+        <div class="feedback-grid">
+          <div>
+            <p class="eyebrow">Reader feedback</p>
+            <h2 id="feedback-title">Helpful for readers, in simple words</h2>
+            <p class="sub">Your comments shape what I write and record next. If an article or video helped you — or if a topic is still confusing — please tell me in the comments. Real feedback helps me explain things better for everyone.</p>
+            <p class="feedback-note">Selected real reader reviews will be featured here, only with the reader's permission.</p>
+            <p class="feedback-ask"><b>Leave your feedback:</b> fill in the short review form below — it prepares a message you can send to me — or comment on any post or video.</p>
+            <div class="feedback-links">
+              <a href="https://facebook.com/amirhamza371" target="_blank" rel="me noopener noreferrer">Facebook</a>
+              <a href="https://instagram.com/amir_hamza371" target="_blank" rel="me noopener noreferrer">Instagram</a>
+              <a href="https://youtube.com/@amir_hamza371" target="_blank" rel="me noopener noreferrer">YouTube</a>
+              <a href="https://linkedin.com/in/amirhamza37" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+          <ul class="helpful" aria-label="What readers find helpful here">
+            <li>
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Simple English + Bangla IT tips</h3>
+              <p>Computer, phone and office technology explained in easy words — no heavy technical language, step by step.</p>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">2</span>
+              <h3>Qatar &amp; Bangladesh examples</h3>
+              <p>Practical examples from real life in Doha and back home, so a tip is easy to use where you actually live and work.</p>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">3</span>
+              <h3>Free AI for daily life</h3>
+              <p>How to use free AI tools for work, study and family life — including the real free limits and privacy warnings.</p>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">4</span>
+              <h3>Scam &amp; safety warnings</h3>
+              <p>Clear warnings about scam calls, fake links and OTP tricks, so you can protect your accounts and your money.</p>
+            </li>
+          </ul>
+        </div>
+
+        <form class="review-form" id="reviewForm" novalidate>
+          <h3>Write your review</h3>
+          <p class="form-intro">Takes less than a minute. This form prepares your message — then you copy it and send it to me on Facebook, Instagram or LinkedIn. Selected reviews are featured on this page only with your permission.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="reviewName">Your name <span class="optional">(optional)</span></label>
+              <input type="text" id="reviewName" name="name" maxlength="60" autocomplete="name" placeholder="Your first name, or leave blank">
+            </div>
+
+            <div class="field">
+              <label for="reviewCountry">Country</label>
+              <select id="reviewCountry" name="country">
+                <option value="Qatar" selected>Qatar</option>
+                <option value="Bangladesh">Bangladesh</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <fieldset class="field full">
+              <legend>How helpful was the information?</legend>
+              <div class="pills">
+                <label><input type="radio" name="rating" value="5 — Very helpful"><span><span class="stars" aria-hidden="true">★★★★★</span> Very helpful</span></label>
+                <label><input type="radio" name="rating" value="4 — Helpful"><span><span class="stars" aria-hidden="true">★★★★</span> Helpful</span></label>
+                <label><input type="radio" name="rating" value="3 — Okay"><span><span class="stars" aria-hidden="true">★★★</span> Okay</span></label>
+                <label><input type="radio" name="rating" value="2 — A little helpful"><span><span class="stars" aria-hidden="true">★★</span> A little</span></label>
+                <label><input type="radio" name="rating" value="1 — Not helpful yet"><span><span class="stars" aria-hidden="true">★</span> Not yet</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field full">
+              <label for="reviewComment">Your comment</label>
+              <textarea id="reviewComment" name="comment" maxlength="1000" placeholder="What helped you? Which article or video? What should I explain next?"></textarea>
+            </div>
+
+            <fieldset class="field full">
+              <legend>May I feature your review on this website?</legend>
+              <div class="pills">
+                <label><input type="radio" name="permission" value="Yes — you may feature it with my name and country" checked><span>Yes, with my name</span></label>
+                <label><input type="radio" name="permission" value="Yes — you may feature it without my name"><span>Yes, without my name</span></label>
+                <label><input type="radio" name="permission" value="No — please keep it private"><span>No, keep it private</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <p class="form-error" id="reviewError" role="alert"></p>
+
+          <div class="form-actions">
+            <button class="btn btn-gold" type="button" id="prepareBtn">Prepare my message</button>
+            <p class="hint">Nothing is sent automatically — you choose where to send it.</p>
+          </div>
+
+          <div class="prepared" id="preparedBox">
+            <h4>Your message is ready</h4>
+            <p>Copy it, open Facebook, Instagram or LinkedIn below, then paste and send it to me. Thank you for your honest feedback.</p>
+            <label class="sr-only" for="preparedText">Your prepared review message</label>
+            <textarea id="preparedText" readonly></textarea>
+            <div class="send-row">
+              <button class="btn btn-primary" type="button" id="copyReviewBtn">Copy message</button>
+              <a href="https://facebook.com/amirhamza371" target="_blank" rel="me noopener noreferrer">Send on Facebook</a>
+              <a href="https://instagram.com/amir_hamza371" target="_blank" rel="me noopener noreferrer">Send on Instagram</a>
+              <a href="https://linkedin.com/in/amirhamza37" target="_blank" rel="me noopener noreferrer">Send on LinkedIn</a>
+              <span class="send-status" id="copyReviewStatus" aria-live="polite"></span>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Videos -->
   <section class="alt" id="videos">
     <div class="wrap">
@@ -612,6 +796,7 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
     <nav aria-label="Footer">
       <a href="#about">About</a>
       <a href="#blog">Blog</a>
+      <a href="#feedback">Feedback</a>
       <a href="#videos">Videos</a>
       <a href="#follow">Follow</a>
       <a href="#top">Back to top ↑</a>
@@ -679,6 +864,74 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
     });
   });
 
+  /* Reader review form: prepares a message to send via social media */
+  var reviewForm = document.getElementById('reviewForm');
+  if (reviewForm) {
+    var nameEl = document.getElementById('reviewName');
+    var countryEl = document.getElementById('reviewCountry');
+    var commentEl = document.getElementById('reviewComment');
+    var errorEl = document.getElementById('reviewError');
+    var preparedBox = document.getElementById('preparedBox');
+    var preparedText = document.getElementById('preparedText');
+    var copyStatus = document.getElementById('copyReviewStatus');
+
+    function checkedValue(groupName) {
+      var el = reviewForm.querySelector('input[name="' + groupName + '"]:checked');
+      return el ? el.value : '';
+    }
+    function showError(msg, focusEl) {
+      errorEl.textContent = msg;
+      errorEl.classList.add('show');
+      if (focusEl) focusEl.focus();
+    }
+    function prepareMessage() {
+      var rating = checkedValue('rating');
+      var comment = commentEl.value.trim();
+      errorEl.classList.remove('show');
+      errorEl.textContent = '';
+      if (!rating) {
+        showError('Please choose how helpful the information was.', reviewForm.querySelector('input[name="rating"]'));
+        return;
+      }
+      if (!comment) {
+        showError('Please write a short comment before preparing your message.', commentEl);
+        return;
+      }
+      var name = nameEl.value.trim();
+      var lines = [
+        'Assalamu alaikum Amir, here is my reader feedback for your website.',
+        '',
+        'Name: ' + (name || 'Anonymous'),
+        'Country: ' + countryEl.value,
+        'Helpfulness: ' + rating.charAt(0) + '/5' + rating.slice(1),
+        'Comment: ' + comment,
+        'Permission to feature: ' + checkedValue('permission')
+      ];
+      preparedText.value = lines.join('\n');
+      preparedBox.classList.add('show');
+      copyStatus.textContent = '';
+      preparedText.focus();
+      preparedText.select();
+    }
+    document.getElementById('prepareBtn').addEventListener('click', prepareMessage);
+    reviewForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      prepareMessage();
+    });
+    document.getElementById('copyReviewBtn').addEventListener('click', function() {
+      function done() { copyStatus.textContent = 'Copied ✓ Now paste it in Facebook, Instagram or LinkedIn.'; }
+      function fallback() {
+        preparedText.focus();
+        preparedText.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { copyStatus.textContent = 'Please copy the message above manually.'; }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(preparedText.value).then(done).catch(fallback);
+      } else { fallback(); }
+    });
+  }
+
   /* Copy handle */
   var btn = document.getElementById('copyBtn');
   btn.addEventListener('click', function(){
@@ -714,7 +967,7 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['about','expertise','blog','videos','follow','faq'].forEach(function(id){
+    ['about','expertise','blog','feedback','videos','follow','faq'].forEach(function(id){
       var el = document.getElementById(id);
       if (el) obs.observe(el);
     });
