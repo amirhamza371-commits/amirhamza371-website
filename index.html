@@ -284,6 +284,26 @@ fieldset.field{border:0;margin:0;padding:0}
 .copybar p{margin:0;color:#d2e1ec;flex:1;min-width:220px}
 .copybar b{color:#fff}
 
+/* Muse referral */
+.referral{padding:0 0 68px}
+.referral-panel{background:linear-gradient(160deg,var(--navy) 55%,var(--navy2));color:#fff;border-radius:28px;
+  padding:36px 40px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.referral-panel .eyebrow{color:var(--gold)}
+.referral-panel h2{color:#fff;font-size:clamp(1.55rem,3.4vw,2.1rem)}
+.referral-panel p{color:#d2e1ec;margin:12px 0 0;max-width:38rem}
+.referral-panel p strong{color:#fff}
+.referral-steps{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;padding:0;list-style:none;color:#d2e1ec;font-size:.96rem}
+.referral-steps b{color:var(--teal)}
+.referral-action{text-align:center}
+.referral-code{background:rgba(255,255,255,.07);border:1.5px dashed rgba(255,194,51,.65);border-radius:18px;padding:20px 16px}
+.referral-code span{display:block;color:#9fc6c0;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.referral-code strong{display:block;color:#fff;font-size:2.1rem;letter-spacing:.14em;line-height:1.25;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.referral-buttons{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.referral-buttons .btn{width:100%}
+.referral-disclosure{font-size:.88rem;color:#aec2d0!important}
+@media(max-width:860px){.referral-panel{grid-template-columns:1fr;gap:26px;padding:30px 24px}}
+@media(max-width:700px){.referral{padding-bottom:50px}}
+
 /* FAQ */
 .faq{margin-top:34px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
@@ -742,6 +762,35 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
     </div>
   </section>
 
+  <!-- Muse referral -->
+  <section class="referral" id="muse" aria-labelledby="muse-title">
+    <div class="wrap">
+      <div class="referral-panel">
+        <div>
+          <p class="eyebrow">A tool I use every day</p>
+          <h2 id="muse-title">Try Muse, your personal AI agent</h2>
+          <p>I use Muse daily for IT tips, planning and learning AI automation. If you would like to try it too, join with my referral code — <strong>we will both get 1 billion Muse tokens</strong>.</p>
+          <ol class="referral-steps">
+            <li><b>1.</b> Join at muse.ai/join</li>
+            <li><b>2.</b> Open Settings within 48 hours</li>
+            <li><b>3.</b> Redeem code <strong>15MBPL</strong></li>
+          </ol>
+          <p class="referral-disclosure">Referral disclosure: this is my personal referral code. When you redeem it, you receive 1 billion Muse tokens and I receive 1 billion Muse tokens too.</p>
+        </div>
+        <div class="referral-action">
+          <div class="referral-code">
+            <span>My referral code</span>
+            <strong>15MBPL</strong>
+          </div>
+          <div class="referral-buttons">
+            <a class="btn btn-gold" href="https://muse.ai/join" target="_blank" rel="sponsored noopener noreferrer">Join Muse — muse.ai/join</a>
+            <button class="btn btn-ghost" id="copyCodeBtn" type="button">Copy code 15MBPL</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="alt" id="faq">
     <div class="wrap">
@@ -952,6 +1001,28 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
       navigator.clipboard.writeText(text).then(done).catch(fallback);
     } else { fallback(); }
   });
+
+  /* Copy Muse referral code */
+  var codeBtn = document.getElementById('copyCodeBtn');
+  if (codeBtn) {
+    codeBtn.addEventListener('click', function(){
+      function done(){
+        codeBtn.textContent = 'Copied ✓ Redeem it in Settings';
+        setTimeout(function(){ codeBtn.textContent = 'Copy code 15MBPL'; }, 2500);
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = '15MBPL'; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(e){ codeBtn.textContent = 'Code: 15MBPL'; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('15MBPL').then(done).catch(fallback);
+      } else { fallback(); }
+    });
+  }
 
   /* Active nav highlighting */
   if ('IntersectionObserver' in window) {
