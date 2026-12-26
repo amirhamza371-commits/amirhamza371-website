@@ -596,6 +596,170 @@ h2{letter-spacing:-.025em}
   .progress,.ticker{display:none!important}
   *,*::before,*::after{animation:none!important;opacity:1!important}
 }
+
+/* ============================================================
+   2026 upgrade — original hand-written CSS only (inspiration:
+   modern dark typography + bento layouts; no copied code,
+   no paid tools, no extra downloads, so it stays fast).
+   Dark near-black by default; light theme via the toggle.
+   One saturated teal/green accent throughout.
+   ============================================================ */
+html:root:not([data-theme="light"]){
+  --navy:#050807;--navy2:#0a100e;--teal:#14e0b8;--teal-strong:#2ee6c3;--gold:#2ee6c3;
+  --bg:#050807;--surface:#0b100e;--surface2:#101713;--ink:#f2f7f4;--muted:#a9bab2;--line:#1e2a25;
+  --shadow:0 18px 44px rgba(0,0,0,.45);--radius:24px;color-scheme:dark;
+}
+html:root[data-theme="light"]{
+  --navy:#07110d;--navy2:#0b1a14;--teal:#0bb5a6;--teal-strong:#04695c;--gold:#0a9d8a;
+  --bg:#f3f7f5;--surface:#ffffff;--surface2:#e7f1ec;--ink:#10201a;--muted:#48615a;--line:#d3e0d9;
+  --shadow:0 16px 40px rgba(7,24,20,.10);--radius:24px;color-scheme:light;
+}
+body{background:var(--bg)}
+.wrap{max-width:1180px}
+::selection{background:var(--teal);color:#03231c}
+:focus-visible{outline-color:var(--teal)}
+.skip{background:var(--teal);color:#03231c}
+::-webkit-scrollbar-thumb{background:var(--teal)}
+.progress{background:var(--teal)}
+.eyebrow{color:var(--teal-strong);letter-spacing:.16em}
+.eyebrow::after{background:var(--teal)}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:850;letter-spacing:-.035em;line-height:1.05}
+section{padding:84px 0}
+.alt{background:var(--surface)}
+
+/* Nav — near-black glass, teal accent only */
+.nav{background:rgba(5,8,7,.88);border-bottom:1px solid rgba(46,230,195,.14)}
+.brand-mark{background:var(--teal);color:#03231c;border-radius:13px}
+.brand small{color:#8fd8c6}
+.nav-links a{color:#cfe0d9}
+.nav-links a:not(.nav-cta)::after{background:var(--teal)}
+.nav-cta{background:var(--teal);color:#03231c!important}
+.nav-cta:hover{background:#3bf0cb!important}
+@media(max-width:1020px){.nav-links{background:#050807}}
+
+/* Hero — typography is the visual anchor, photo is smaller.
+   Decorative layers sit BEHIND all content (z-index 0, low
+   opacity) so nothing animated ever passes over the heading
+   or the photo card and lowers contrast. */
+.hero{background:radial-gradient(820px 460px at 92% -12%,rgba(20,224,184,.14) 0%,transparent 62%),linear-gradient(165deg,#050807 58%,#08110d);color:#fff;isolation:isolate}
+.hero::before{z-index:0;opacity:.5;animation:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)}
+.hero::after{z-index:0;background:radial-gradient(480px circle at var(--hx,88%) var(--hy,10%),rgba(20,224,184,.10),transparent 65%)}
+.hero-in{position:relative;z-index:2;grid-template-columns:1.35fr .65fr;gap:52px;padding:76px 20px 88px}
+.bangla{color:#7deeda}
+.hero h1{font-size:clamp(3.4rem,9vw,6.9rem);font-weight:900;line-height:.96;letter-spacing:-.045em;color:#fff}
+.hero h1 .line:nth-child(2)>span{background:linear-gradient(92deg,#14e0b8,#5ff2d2 60%,#14e0b8);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{color:#a7eedd;font-size:clamp(1.02rem,2.4vw,1.28rem)}
+.lede{color:#d7e4de;font-size:1.08rem}
+.btn-primary{background:var(--teal);color:#03231c}
+.btn-primary:hover{background:#3bf0cb}
+.btn-gold{background:var(--teal);color:#03231c}
+.btn-gold:hover{background:#3bf0cb}
+.quick a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.quick a:hover{background:var(--teal);color:#03231c}
+.hero-photo{z-index:2;background:#0b100e;border-radius:28px}
+.hero-photo::before{inset:-1px;border-radius:29px;background:none;border:1px solid rgba(46,230,195,.45);animation:none}
+.hero-photo img{width:min(272px,70vw);height:min(272px,70vw);border-radius:28px;box-shadow:0 24px 56px rgba(0,0,0,.55)}
+.hero-badge{z-index:3;background:#fff;color:#07110d;animation:none}
+.hero-badge b{color:#04695c}
+@media(max-width:860px){
+  .hero-in{grid-template-columns:1fr;padding:48px 20px 64px;gap:36px}
+  .hero-photo{order:0;justify-self:start}
+  .hero-photo img{width:168px;height:168px;border-radius:24px}
+  .hero-photo::before{border-radius:25px}
+  /* No moving decoration over text/photo on small screens */
+  .hero::after{display:none}
+  .hero::before{opacity:.32;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%)}
+  .hero h1{font-size:clamp(3.1rem,15.5vw,4.6rem)}
+}
+@media(max-width:700px){section{padding:56px 0}}
+
+/* Stats — bento strip */
+.stats{gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px}
+.stat b{color:var(--teal-strong);font-size:1.6rem;letter-spacing:-.02em}
+.stat:first-child{background:linear-gradient(150deg,rgba(20,224,184,.16),transparent 65%),var(--surface)}
+.ticker{background:#050807;border-block:1px solid rgba(46,230,195,.22);margin-top:56px}
+.ticker-set span{color:#dcebe4}
+.ticker-set span::after{color:var(--teal)}
+
+/* Bento grid — expertise (wide feature cells + standard cells) */
+.exp-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+.exp{background:var(--bg);border-radius:26px;padding:28px}
+.exp:nth-child(1){grid-column:span 2;background:linear-gradient(150deg,rgba(20,224,184,.15),transparent 62%),var(--bg)}
+.exp:nth-child(6){grid-column:span 2}
+.exp:nth-child(1) h3,.exp:nth-child(6) h3{font-size:1.45rem;letter-spacing:-.02em}
+.exp h3{letter-spacing:-.015em}
+.dots i.on{background:var(--teal)}
+.dots i.gold.on{background:var(--teal)}
+@media(max-width:900px){
+  .exp-grid{grid-template-columns:repeat(2,1fr)}
+  .exp:nth-child(1),.exp:nth-child(6){grid-column:span 2}
+}
+@media(max-width:560px){
+  .exp-grid{grid-template-columns:1fr}
+  .exp:nth-child(1),.exp:nth-child(6){grid-column:span 1}
+  .exp{padding:24px}
+}
+
+/* Audience + topics as quiet bento panels */
+.audience{gap:14px;border-block:0;padding:0}
+.audience li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px}
+.audience li:first-child{background:linear-gradient(150deg,rgba(20,224,184,.13),transparent 62%),var(--surface)}
+.topics{gap:14px;max-width:none;margin-top:22px}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px}
+.topic h4{font-family:inherit;font-weight:800;letter-spacing:-.015em}
+
+/* Blog entries — larger editorial type, full article body */
+.entry h4{font-family:inherit;font-weight:850;letter-spacing:-.025em;font-size:clamp(1.55rem,3.6vw,2.15rem);line-height:1.18}
+.article-body{max-width:46rem;margin-top:6px;color:var(--muted)}
+.article-body p{margin:14px 0 0}
+.article-body ol{margin:16px 0 0;padding-left:1.35rem;display:grid;gap:12px}
+.article-body li::marker{color:var(--teal-strong);font-weight:800}
+.article-body b,.article-body strong{color:var(--ink)}
+.article-body .watch{display:inline-flex;align-items:center;min-height:46px;margin-top:20px;padding:10px 19px;border-radius:999px;
+  background:var(--teal);color:#03231c;font-weight:800;text-decoration:none}
+.article-body .watch:hover{background:#3bf0cb}
+.read .golden{background:var(--surface2)}
+.chip[aria-pressed="true"]{background:var(--teal);color:#03231c;border-color:var(--teal)}
+
+/* Principles */
+.principle-num{background:var(--teal);color:#03231c}
+.principle h3{font-family:inherit;font-weight:850;letter-spacing:-.025em}
+.principles-lede{font-family:inherit;font-weight:850;letter-spacing:-.025em}
+.principle .arabic{background:var(--bg)}
+
+/* Panels — near-black, no light sweep over text */
+.feedback-panel{background:radial-gradient(680px 360px at 100% 0%,rgba(20,224,184,.13) 0%,transparent 55%),linear-gradient(160deg,#050807 58%,#08110d);border:1px solid rgba(46,230,195,.18);border-radius:30px}
+.referral-panel{background:linear-gradient(160deg,#050807 58%,#08110d);border:1px solid rgba(46,230,195,.18);border-radius:30px}
+.feedback-panel::after,.referral-panel::after{display:none}
+.feedback-panel .eyebrow,.referral-panel .eyebrow{color:#7deeda}
+.feedback-note{border-color:rgba(46,230,195,.45);background:rgba(20,224,184,.08);color:#c9f5e9}
+.helpful li{border-radius:22px}
+.helpful .num{background:var(--teal);color:#03231c}
+.feedback-links a:hover,.send-row a:hover{border-color:var(--teal);color:#7deeda}
+.field input:focus,.field select:focus,.field textarea:focus,.prepared textarea:focus{outline-color:var(--teal)}
+.pills label:hover span{border-color:var(--teal)}
+.pills input:checked+span{background:var(--teal);border-color:var(--teal);color:#03231c}
+.pills .stars{color:#7deeda}
+.pills input:focus-visible+span{outline-color:var(--teal)}
+.form-error{background:rgba(20,224,184,.10);border-color:rgba(46,230,195,.5);color:#c9f5e9}
+.referral-code{border-color:rgba(46,230,195,.6);animation:none}
+.referral-steps b{color:#7deeda}
+
+/* Videos / follow / misc */
+.vid,.card{border-radius:26px}
+.play{background:var(--teal);color:#03231c}
+.copybar{background:#050807;border:1px solid rgba(46,230,195,.2);border-radius:26px}
+.copybar a{color:#7deeda;font-weight:800}
+.timeline li::before{border-color:var(--teal)}
+.timeline li:last-child::before{border-color:var(--teal)}
+.contact{background:linear-gradient(160deg,#050807 58%,#08110d)}
+footer{background:#050807}
+.stat::before,.exp::before,.card::before,.vid::before,.helpful li::before{background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(20,224,184,.12),transparent 65%)}
+@media (prefers-reduced-motion:reduce){
+  .hero::before,.hero-photo::before,.hero-badge,.ticker-track{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -786,6 +950,56 @@ h2{letter-spacing:-.025em}
 
       <h3 class="list-label">Latest articles</h3>
       <div class="blog-list">
+
+        <article class="entry">
+          <p class="entry-meta">
+            <time datetime="2026-12-25">25 Dec 2026</time>
+            <span aria-hidden="true">·</span>
+            <span>By Amir Hamza</span>
+            <span class="entry-cat">Qatar &amp; Bangladesh · Windows Tips</span>
+          </p>
+          <h4>Slow Windows laptop? Change these 3 settings first — before you pay for repair</h4>
+          <p class="excerpt">Before you pay for repair in Doha or Dhaka, check these 3 free Windows settings. Many “slow” office and family laptops are only carrying too many startup apps and a nearly full C: drive.</p>
+          <details class="read">
+            <summary>Read Article <span aria-hidden="true">→</span></summary>
+            <div class="article-body">
+              <p>Whether it is your office laptop in Qatar or the family computer in Bangladesh, do these three checks first — they are free, safe, and take only a few minutes.</p>
+              <ol>
+                <li><b>Stop heavy startup apps.</b> Go to <b>Settings &gt; Apps &gt; Startup</b> and turn <b>OFF</b> the “High impact” apps you do not need the moment you sign in. Keep your antivirus and security apps <b>ON</b>.</li>
+                <li><b>Clean temporary files safely.</b> Go to <b>Settings &gt; System &gt; Storage &gt; Cleanup recommendations</b> and remove the temporary files Windows suggests. Always keep some free space on the C: drive — a completely full drive makes everything slow.</li>
+                <li><b>Turn ON Storage Sense</b> in the same Storage settings, so Windows cleans up automatically. On an older laptop, also try <b>Settings &gt; Accessibility &gt; Visual effects</b> and turn transparency and animation effects <b>OFF</b> — it can feel noticeably faster.</li>
+              </ol>
+              <p class="golden"><b>Honest limit:</b> if your laptop still has an old hard disk or very low RAM, settings alone will not make it fast — an SSD upgrade is the real fix. Restart the laptop properly, keep Windows updated, and do not download “PC optimizer” or cleaner software — most of it causes more problems than it solves.</p>
+              <a class="watch" href="https://youtube.com/shorts/Q4gfW5ELyVI" target="_blank" rel="noopener noreferrer">Watch the 60-second video on YouTube →</a>
+            </div>
+          </details>
+        </article>
+
+        <article class="entry">
+          <p class="entry-meta">
+            <time datetime="2026-12-24">24 Dec 2026</time>
+            <span aria-hidden="true">·</span>
+            <span>By Amir Hamza</span>
+            <span class="entry-cat">Qatar &amp; Bangladesh · Android Security</span>
+          </p>
+          <h4>5 Android settings to change today — protect your photos, bank codes and family accounts</h4>
+          <p class="excerpt">Your Android phone holds family photos, bank codes and WhatsApp. These 5 free settings take about 10 minutes in Qatar or Bangladesh — set them up before the phone is ever lost or stolen.</p>
+          <details class="read">
+            <summary>Read Article <span aria-hidden="true">→</span></summary>
+            <div class="article-body">
+              <p>Do these five checks on your own phone today, then help your parents and family do the same.</p>
+              <ol>
+                <li><b>Turn ON Theft Protection</b> in your phone’s security settings, so the phone locks itself if it is snatched or taken offline.</li>
+                <li><b>Turn ON Find Hub / Find My Device</b>, so you can locate, lock or erase the phone from another device if it goes missing.</li>
+                <li><b>Hide sensitive lock-screen notifications</b> so bank and login codes are not readable on a locked phone — and use a strong 6-digit PIN, not a birthday.</li>
+                <li><b>Check Permission Manager</b> and remove extra app permissions — especially location, microphone and SMS — from apps that do not truly need them.</li>
+                <li><b>Turn ON automatic updates and Play Protect</b>, keep a backup of your photos, and switch on two-step verification for your Google, WhatsApp and banking accounts.</li>
+              </ol>
+              <p class="golden"><b>Honest limit:</b> all of this must be done <b>before</b> the phone is lost — afterwards it is too late. And no single setting protects everything; these five together make a lost phone much harder to misuse.</p>
+              <a class="watch" href="https://youtube.com/shorts/VJiZ3VE9Cm8" target="_blank" rel="noopener noreferrer">Watch the 60-second video on YouTube →</a>
+            </div>
+          </details>
+        </article>
         <article class="entry">
           <p class="entry-meta">
             <time datetime="2026-12-23">23 Dec 2026</time>
@@ -1165,7 +1379,7 @@ h2{letter-spacing:-.025em}
       </div>
 
       <div class="copybar">
-        <p>Easy to remember: search <b>Amir Hamza IT Qatar</b>, <b>Amir Hamza IT</b> or <b>@amir_hamza371</b> to find this website and my Facebook, Instagram, LinkedIn, TikTok, YouTube and Threads profiles.</p>
+        <p>Easy to remember: search <b>Amir Hamza IT Qatar</b>, <b>Amir Hamza IT</b> or <b>@amir_hamza371</b> to find this website and my Facebook, Instagram, LinkedIn, TikTok, YouTube and Threads profiles. My personal Facebook profile is <a href="https://facebook.com/amirhamza37" target="_blank" rel="me noopener noreferrer">facebook.com/amirhamza37</a>.</p>
         <button class="btn btn-gold" id="copyBtn" type="button">Copy @amir_hamza371</button>
       </div>
     </div>
@@ -1274,18 +1488,17 @@ h2{letter-spacing:-.025em}
   "use strict";
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* Theme toggle (session only, follows system by default) */
+  /* Theme toggle (session only; dark near-black by default) */
   var root = document.documentElement;
   var themeBtn = document.getElementById('themeBtn');
-  function systemDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; }
   function syncThemeBtn(){
-    var dark = (root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light')) === 'dark';
+    var dark = root.getAttribute('data-theme') !== 'light';
     themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
   }
   syncThemeBtn();
   themeBtn.addEventListener('click', function(){
-    var current = root.getAttribute('data-theme') || (systemDark() ? 'dark' : 'light');
-    root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    var dark = root.getAttribute('data-theme') !== 'light';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
     syncThemeBtn();
   });
 
