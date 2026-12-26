@@ -433,10 +433,174 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .foot a{color:#c3d6e4;text-decoration:none;font-weight:600}
 .foot a:hover{color:#fff}
+
+/* ============================================================
+   Free motion upgrade — original hand-written CSS/JS only.
+   Inspired by modern animated-component galleries; no paid
+   assets, no copied code, no extra downloads (fast on mobile).
+   ============================================================ */
+::selection{background:var(--gold);color:var(--navy)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--teal),var(--gold));border-radius:99px}
+body,.alt,.exp,.card,.vid,.stat{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+h1{letter-spacing:-.03em}
+h2{letter-spacing:-.025em}
+
+/* Scroll progress */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--teal),var(--gold));pointer-events:none}
+
+/* Nav: shadow on scroll, animated underlines */
+.nav{transition:box-shadow .3s ease}
+.nav.scrolled{box-shadow:0 14px 34px rgba(3,12,24,.45)}
+.nav-links a{position:relative}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:11px;right:11px;bottom:5px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));transform:scaleX(0);transform-origin:0 50%;transition:transform .3s ease}
+.nav-links a:not(.nav-cta):hover::after,.nav-links a.active::after{transform:scaleX(1)}
+
+/* Hero: drifting grid + pointer spotlight */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:54px 54px;animation:grid-drift 26s linear infinite;
+  -webkit-mask-image:radial-gradient(900px 560px at 82% 0%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(900px 560px at 82% 0%,#000 30%,transparent 78%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(540px circle at var(--hx,84%) var(--hy,16%),rgba(11,181,166,.22),transparent 65%)}
+.hero-in{position:relative;z-index:1}
+@keyframes grid-drift{to{background-position:54px 54px,54px 54px}}
+
+/* Hero entrance choreography */
+@keyframes hero-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes line-up{from{transform:translateY(112%)}to{transform:none}}
+@keyframes pop-in{from{opacity:0;transform:translateY(14px) scale(.82)}to{opacity:1;transform:none}}
+@keyframes photo-in{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:none}}
+.hero .bangla{animation:hero-in .8s cubic-bezier(.22,.8,.3,1) both}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+.hero h1 .line>span{display:block;animation:line-up .95s cubic-bezier(.22,.8,.3,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.14s;
+  background:linear-gradient(92deg,#2dd4c4 10%,var(--gold) 55%,#2dd4c4 95%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:line-up .95s cubic-bezier(.22,.8,.3,1) .14s both,gradient-slide 6s ease-in-out 1.2s infinite}
+@keyframes gradient-slide{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero .role{animation:hero-in .8s cubic-bezier(.22,.8,.3,1) .34s both}
+.hero .lede{animation:hero-in .8s cubic-bezier(.22,.8,.3,1) .46s both}
+.hero .actions{animation:hero-in .8s cubic-bezier(.22,.8,.3,1) .58s both}
+.quick a{animation:pop-in .55s cubic-bezier(.34,1.56,.64,1) both;transition:background .15s ease,color .15s ease,translate .2s ease}
+.quick a:nth-child(1){animation-delay:.72s}.quick a:nth-child(2){animation-delay:.79s}
+.quick a:nth-child(3){animation-delay:.86s}.quick a:nth-child(4){animation-delay:.93s}
+.quick a:nth-child(5){animation-delay:1s}.quick a:nth-child(6){animation-delay:1.07s}
+.quick a:hover{translate:0 -4px}
+
+/* Rotating conic frame + floating badge on the photo */
+@property --frame-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+.hero-photo{animation:photo-in 1s cubic-bezier(.22,.8,.3,1) .3s both}
+.hero-photo::before{content:"";position:absolute;inset:-3px;border-radius:31px;z-index:0;
+  background:conic-gradient(from var(--frame-angle),var(--teal),transparent 28%,var(--gold) 52%,transparent 78%,var(--teal));
+  animation:frame-spin 7s linear infinite}
+@keyframes frame-spin{to{--frame-angle:360deg}}
+.hero-photo img{position:relative;z-index:1;transition:transform .35s ease}
+.hero-badge{z-index:2;animation:badge-float 3.6s ease-in-out 1.4s infinite alternate}
+@keyframes badge-float{from{translate:0 0}to{translate:0 -5px}}
+@media(max-width:860px){.hero-photo::before{border-radius:25px}}
+
+/* Buttons: shine sweep */
+.btn{position:relative;overflow:hidden;transition:background .15s ease,border-color .15s ease,transform .25s ease}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+  transform:translateX(-130%);transition:transform .65s ease}
+.btn:hover::after{transform:translateX(130%)}
+
+/* Topic ticker */
+.ticker{margin-top:48px;background:var(--navy);overflow:hidden;padding:15px 0;
+  border-block:1px solid rgba(255,194,51,.35);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker-move 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-set{display:flex;flex:none}
+.ticker-set span{white-space:nowrap;color:#d9eaf2;font-weight:800;letter-spacing:.04em;font-size:.95rem;padding:0 20px}
+.ticker-set span::after{content:"✦";color:var(--gold);font-size:.68em;margin-left:40px;vertical-align:2px}
+@keyframes ticker-move{to{transform:translateX(-50%)}}
+
+/* Eyebrow rule that draws itself */
+.eyebrow{display:flex;align-items:center;gap:14px}
+.eyebrow::after{content:"";height:2px;width:56px;flex:none;border-radius:2px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));transform-origin:0 50%}
+
+/* Spotlight + lift cards (pointer position set in JS, desktop only) */
+.stat,.exp,.card,.vid,.helpful li{position:relative;overflow:hidden;
+  transition:translate .25s ease,box-shadow .25s ease,border-color .2s ease,background-color .35s ease}
+.stat::before,.exp::before,.card::before,.vid::before,.helpful li::before{content:"";position:absolute;inset:0;
+  pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(11,181,166,.16),transparent 65%)}
+@media(hover:hover) and (pointer:fine){
+  .stat:hover,.exp:hover,.card:hover,.vid:hover,.helpful li:hover{translate:0 -5px;box-shadow:var(--shadow)}
+  .stat:hover::before,.exp:hover::before,.card:hover::before,.vid:hover::before,.helpful li:hover::before{opacity:1}
+  .card .icon{transition:rotate .3s ease,scale .3s ease}
+  .card:hover .icon{rotate:-6deg;scale:1.08}
+  .vid .play{transition:scale .3s ease}
+  .vid:hover .play{scale:1.1}
+  .skills li{transition:translate .2s ease,border-color .2s ease}
+  .skills li:hover{translate:0 -3px;border-color:var(--teal)}
+  .principle-num{transition:rotate .35s ease,scale .35s ease}
+  .principle:hover .principle-num{rotate:8deg;scale:1.08}
+  .entry h4,.topic h4{transition:color .2s ease}
+  .entry:hover h4,.topic:hover h4{color:var(--teal-strong)}
+}
+
+/* Panels: slow light sweep; referral code glow */
+.feedback-panel,.referral-panel{position:relative;overflow:hidden}
+.feedback-panel::after,.referral-panel::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 50%,transparent 62%);
+  background-size:260% 100%;background-position:130% 0;animation:panel-shine 8s ease-in-out infinite}
+@keyframes panel-shine{0%,55%{background-position:130% 0}90%,100%{background-position:-60% 0}}
+.referral-code{animation:code-glow 3.2s ease-in-out infinite alternate}
+@keyframes code-glow{from{box-shadow:0 0 0 rgba(255,194,51,0)}to{box-shadow:0 0 26px rgba(255,194,51,.28)}}
+
+/* Details open animation */
+@keyframes details-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.read[open] .golden,.faq details[open] p{animation:details-in .35s ease both}
+
+/* Scroll-driven reveals — pure CSS, content stays visible
+   in browsers without support (no JS hiding, no flash). */
+@keyframes rise-in{from{transform:translateY(20px) scale(.99)}to{transform:none}}
+@keyframes head-in{from{transform:translateY(14px)}to{transform:none}}
+@keyframes draw-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes draw-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@supports (animation-timeline: view()){
+  .stat,.exp,.entry,.topic,.principle,.card,.vid,.helpful li,.timeline li,.audience li,.faq details,.copybar{
+    animation:rise-in linear both;animation-timeline:view();animation-range:entry 0% entry 36%}
+  .exp-grid .exp:nth-child(3n+2),.cards .card:nth-child(3n+2),.stats .stat:nth-child(2),.stats .stat:nth-child(4){
+    animation-range:entry 6% entry 42%}
+  .exp-grid .exp:nth-child(3n),.cards .card:nth-child(3n){animation-range:entry 12% entry 48%}
+  h2,.eyebrow,.sub,.principles-lede,.principles-note,.list-label,.filters{
+    animation:head-in linear both;animation-timeline:view();animation-range:entry 0% entry 42%}
+  .eyebrow::after{animation:draw-x linear both;animation-timeline:view();animation-range:entry 10% entry 80%}
+  .timeline::before{transform-origin:50% 0;animation:draw-y linear both;animation-timeline:view();
+    animation-range:entry 0% cover 55%}
+  .dots i.on{transform-origin:0 50%;animation:draw-x linear both;animation-timeline:view();
+    animation-range:entry 15% entry 70%}
+}
+@media (prefers-reduced-motion:reduce){
+  /* Every animation/transition on the page stops; content stays fully visible */
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero::before,.hero-photo::before,.hero-badge,.feedback-panel::after,.referral-panel::after,
+  .referral-code,.ticker-track{animation:none!important}
+  .ticker-track{flex-wrap:wrap;width:auto}
+  .ticker-set[aria-hidden="true"]{display:none}
+  .ticker-set{flex-wrap:wrap}
+}
+@media print{
+  .progress,.ticker{display:none!important}
+  *,*::before,*::after{animation:none!important;opacity:1!important}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="scrollProgress" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Amir Hamza IT Qatar — home">
@@ -464,7 +628,7 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
     <div class="wrap hero-in">
       <div>
         <p class="bangla" lang="bn">আসসালামু আলাইকুম! আমি আমির হামজা — কাতার থেকে আইটি ও এআই নিয়ে সহজ ভাষায় শেয়ার করি।</p>
-        <h1>Amir Hamza<br>IT Qatar</h1>
+        <h1><span class="line"><span>Amir Hamza</span></span><span class="line"><span>IT Qatar</span></span></h1>
         <p class="role">IT Specialist Qatar · Doha IT Support · AI Automation</p>
         <p class="lede">I have <strong>10+ years of Doha IT support experience</strong> as a Bangladeshi IT specialist in Qatar, working with Microsoft 365, Windows Server and networks. After my full-time job, I am <strong>learning AI automation Qatar small businesses can use</strong> — and I share Bangla IT tips, free AI tools in Bangla, and daily IT &amp; AI articles and short videos in simple words, specially for readers in Qatar and Bangladesh, with some topics for everyone, everywhere.</p>
         <div class="actions">
@@ -489,10 +653,22 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
 
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><b>10+ years</b><span>IT support experience</span></div>
+      <div class="stat"><b data-count="10" data-suffix="+ years">10+ years</b><span>IT support experience</span></div>
       <div class="stat"><b>Doha, Qatar</b><span>IT Specialist, full-time</span></div>
-      <div class="stat"><b>6 platforms</b><span>One easy name to follow</span></div>
+      <div class="stat"><b data-count="6" data-suffix=" platforms">6 platforms</b><span>One easy name to follow</span></div>
       <div class="stat"><b>Daily articles</b><span>For Qatar, Bangladesh &amp; beyond</span></div>
+    </div>
+  </div>
+
+  <!-- Topic ticker -->
+  <div class="ticker" aria-label="Topics Amir shares: Microsoft 365 Qatar, Bangla IT tips, free AI tools, Doha IT support, AI automation, Windows Server, online safety and daily videos">
+    <div class="ticker-track">
+      <div class="ticker-set" aria-hidden="true">
+        <span>Microsoft 365 Qatar</span><span>Bangla IT Tips</span><span>Free AI Tools</span><span>Doha IT Support</span><span>AI Automation</span><span>Windows Server</span><span>Online Safety</span><span>Daily Videos</span>
+      </div>
+      <div class="ticker-set" aria-hidden="true">
+        <span>Microsoft 365 Qatar</span><span>Bangla IT Tips</span><span>Free AI Tools</span><span>Doha IT Support</span><span>AI Automation</span><span>Windows Server</span><span>Online Safety</span><span>Daily Videos</span>
+      </div>
     </div>
   </div>
 
@@ -610,39 +786,6 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
 
       <h3 class="list-label">Latest articles</h3>
       <div class="blog-list">
-        <article class="entry">
-          <p class="entry-meta">
-            <time datetime="2026-12-25">25 Dec 2026</time>
-            <span aria-hidden="true">·</span>
-            <span>By Amir Hamza</span>
-            <span class="entry-cat">Qatar &amp; Bangladesh · Windows Tips</span>
-          </p>
-          <h4>Slow Windows laptop? Change these 3 settings before installing anything</h4>
-          <p class="excerpt">Office or home laptop slow in Doha or Dhaka? Do not install cleaner software first. Turn off high-impact Startup apps, clean temporary files safely, and turn on Storage Sense so the disk does not fill up again.</p>
-          <details class="read">
-            <summary>Read Article <span aria-hidden="true">→</span></summary>
-            <p><b>1. Startup apps:</b> Settings → Apps → Startup. Turn off high-impact apps you do not need when you sign in. This does not uninstall them; your laptop should start faster.</p>
-            <p><b>2. Cleanup recommendations:</b> Settings → System → Storage → Cleanup recommendations. Review temporary files, then clean up. Check Downloads and large files yourself before deleting anything.</p>
-            <p><b>3. Storage Sense:</b> on the same Storage page, turn on Storage Sense. Windows will clean temporary files automatically, so your disk does not fill up again.</p>
-            <p class="golden"><b>Honest limit:</b> if your laptop has an old hard disk or very low RAM, settings help, but they cannot fix hardware limits. Tomorrow, In shaa Allah: slow/hang Android phone fix. Comment what you want after that — WhatsApp privacy settings or slow internet fix.</p>
-          </details>
-        </article>
-
-        <article class="entry">
-          <p class="entry-meta">
-            <time datetime="2026-12-24">24 Dec 2026</time>
-            <span aria-hidden="true">·</span>
-            <span>By Amir Hamza</span>
-            <span class="entry-cat">Qatar &amp; Bangladesh · Android Security</span>
-          </p>
-          <h4>5 Android settings to change today — protect your photos, bank codes and family accounts</h4>
-          <p class="excerpt">In Qatar or Bangladesh, your Android phone holds family photos, bank codes and work accounts. Turn on Theft Protection and Find Hub, hide lock-screen codes, cut extra app permissions, and keep updates, Play Protect and backup on.</p>
-          <details class="read">
-            <summary>Read Article <span aria-hidden="true">→</span></summary>
-            <p class="golden"><b>Start here:</b> Settings → Security → Theft Protection ON, then Find My Device ON. Honest limit: do it before the phone is lost — no setting protects everything.</p>
-          </details>
-        </article>
-
         <article class="entry">
           <p class="entry-meta">
             <time datetime="2026-12-23">23 Dec 2026</time>
@@ -1125,6 +1268,7 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
   </div>
 </footer>
 
+
 <script>
 (function(){
   "use strict";
@@ -1313,6 +1457,92 @@ footer{background:var(--navy);color:#93aec2;padding:30px 0 calc(30px + max(env(s
       var el = document.getElementById(id);
       if (el) obs.observe(el);
     });
+  }
+
+  /* ---------- Free motion upgrade (original, dependency-free) ---------- */
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Scroll progress bar and nav shadow */
+  var progressBar = document.getElementById('scrollProgress');
+  var navBar = document.querySelector('.nav');
+  var scrollTicking = false;
+  function onScrollFrame(){
+    var y = window.scrollY || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if (navBar) navBar.classList.toggle('scrolled', y > 10);
+    scrollTicking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!scrollTicking) { scrollTicking = true; window.requestAnimationFrame(onScrollFrame); }
+  }, { passive: true });
+  onScrollFrame();
+
+  /* Animated stat counters (final values stay in the HTML for SEO/no-JS) */
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    var counters = document.querySelectorAll('[data-count]');
+    var counterObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        counterObs.unobserve(en.target);
+        var target = parseInt(en.target.getAttribute('data-count'), 10);
+        var suffix = en.target.getAttribute('data-suffix') || '';
+        var start = null;
+        function step(ts){
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / 1100, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          en.target.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) window.requestAnimationFrame(step);
+        }
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function(c){ counterObs.observe(c); });
+  }
+
+  /* Pointer effects — desktop with a real mouse only, so mobile stays fast */
+  if (finePointer && !reducedMotion) {
+    /* Hero spotlight follows the cursor */
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', function(e){
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--hx', ((e.clientX - r.left) / r.width * 100) + '%');
+        hero.style.setProperty('--hy', ((e.clientY - r.top) / r.height * 100) + '%');
+      }, { passive: true });
+    }
+    /* Card spotlight highlight */
+    document.querySelectorAll('.stat,.exp,.card,.vid,.helpful li').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    });
+    /* Magnetic main buttons */
+    document.querySelectorAll('.hero .btn,.referral-buttons .btn,.contact .btn').forEach(function(b){
+      b.addEventListener('pointermove', function(e){
+        var r = b.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        b.style.transform = 'translate(' + (dx * 7) + 'px,' + (dy * 5) + 'px)';
+      }, { passive: true });
+      b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
+    });
+    /* Gentle 3D tilt on the hero photo */
+    var photoWrap = document.querySelector('.hero-photo');
+    var photoImg = photoWrap ? photoWrap.querySelector('img') : null;
+    if (photoWrap && photoImg) {
+      photoWrap.addEventListener('pointermove', function(e){
+        var r = photoWrap.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        photoImg.style.transform = 'perspective(820px) rotateY(' + (dx * 9) + 'deg) rotateX(' + (dy * -9) + 'deg)';
+      }, { passive: true });
+      photoWrap.addEventListener('pointerleave', function(){ photoImg.style.transform = ''; });
+    }
   }
 })();
 </script>
